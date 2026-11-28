@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ShowreelPlayer from '../../components/react/ShowreelPlayer';
+---
+
+<BaseLayout
+  title="Portfolio Showreel | Gilbert"
+  description="42-second cinematic portfolio overview of Gilbert — covering Smart Factory project delivery, immersive VR/MR training, and structured AI evaluation."
+  ogImage="/media/gilbert-portfolio-poster.png"
+>
+  <!-- HERO + VIDEO SHOWCASE -->
+  <section class="py-12 md:py-18 border-b border-brand-border bg-gradient-to-b from-white to-[#F8FAFC]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-brand-accent text-xs font-mono font-medium mb-4">
+            <span class="w-2 h-2 rounded-full bg-brand-teal animate-pulse"></span>
+            <span>PORTFOLIO SHOWREEL &bull; 42-SECOND VISUAL BRIEF</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy tracking-tight leading-[1.08] mb-4">
+            Cinematic Portfolio Overview.
+          </h1>
+          <p class="text-base sm:text-lg text-brand-slate leading-relaxed max-w-2xl">
+            A concise 42-second walkthrough of how I scope cross-departmental manufacturing projects, build immersive VR/MR digital training, and deliver source-verified AI evaluation.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a
+            href="mailto:galihgilberto48@gmail.com?subject=Project%20scope%20review"
+            class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-brand-navy text-white text-sm font-semibold hover:bg-brand-deep transition-colors shadow-md"
+          >
+            Scope a Project
+          </a>
+          <a
+            href="/#case-studies"
+            class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-white border border-brand-border text-brand-navy text-sm font-semibold hover:border-brand-accent hover:text-brand-accent transition-colors shadow-sm"
+          >
+            Read Case Studies
+          </a>
+        </div>
+      </div>
+
+      <ShowreelPlayer client:load />
+    </div>
+  </section>
+
+  <!-- DEEP-DIVE LINKS MATCHING THE VIDEO -->
+  <section class="py-14 md:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-brand-accent mb-2">Explore Further</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight mb-3">
+          Inspect the underlying case studies &amp; scope model
+        </h2>
+        <p class="text-sm sm:text-base text-brand-slate">
+          Every claim and workflow featured in the showreel maps directly to a documented case study or engagement model below.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <a
+          href="/case-studies/smart-factory-project-management/"
+          class="group rounded-2xl border border-brand-border bg-[#F8FAFC] p-6 hover:border-brand-accent hover:bg-blue-50/30 transition-all"
+        >
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-brand-accent mb-2">Case Study &bull; SF-PM</div>
+          <h3 class="text-base font-bold text-brand-navy mb-2 group-hover:text-brand-accent transition-colors">
+            Smart Factory Project Management
+          </h3>
+          <p class="text-xs text-brand-slate leading-relaxed mb-4">
+            Cross-departmental delivery framework covering scoping, stakeholder alignment, resource budgeting, and evaluation.
+          </p>
+          <span class="text-xs font-mono font-semibold text-brand-accent">Read full study &rarr;</span>
+        </a>
+
+        <a
+          href="/case-studies/digital-training-solutions/"
+          class="group rounded-2xl border border-brand-border bg-[#F8FAFC] p-6 hover:border-brand-accent hover:bg-blue-50/30 transition-all"
+        >
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-brand-teal mb-2">Case Study &bull; XR &amp; SOP</div>
+          <h3 class="text-base font-bold text-brand-navy mb-2 group-hover:text-brand-accent transition-colors">
+            VR, MR &amp; Digital Work Instructions
+          </h3>
+          <p class="text-xs text-brand-slate leading-relaxed mb-4">
+            End-to-end training lifecycle from Training Needs Analysis to Unity VR/MR deployment and shopfloor adoption.
+          </p>
+          <span class="text-xs font-mono font-semibold text-brand-accent">Read full study &rarr;</span>
+        </a>
+
+        <a
+          href="/case-studies/ai-response-evaluation/"
+          class="group rounded-2xl border border-brand-border bg-[#F8FAFC] p-6 hover:border-brand-accent hover:bg-blue-50/30 transition-all"
+        >
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-brand-accent mb-2">Case Study &bull; AI-EVAL</div>
+          <h3 class="text-base font-bold text-brand-navy mb-2 group-hover:text-brand-accent transition-colors">
+            AI Response Evaluation Framework
+          </h3>
+          <p class="text-xs text-brand-slate leading-relaxed mb-4">
+            Multi-dimensional criteria evaluation comparing candidate outputs across factual accuracy, clarity, and safety.
+          </p>
+          <span class="text-xs font-mono font-semibold text-brand-accent">Read full study &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

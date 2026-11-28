@@ -65,6 +65,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://xineko4.
       <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-brand-slate" aria-label="Main Navigation">
         <a href="/#hub" class="hover:text-brand-accent transition-colors">Hub</a>
+        <a href="/showreel/" class="inline-flex items-center gap-1.5 text-brand-accent font-semibold hover:text-brand-navy transition-colors">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-teal"></span>
+          Showreel
+        </a>
 
         <details class="nav-dropdown relative">
           <summary class="cursor-pointer list-none hover:text-brand-accent transition-colors">Profile</summary>
@@ -117,6 +121,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://xineko4.
     <!-- Mobile Nav Dropdown -->
     <div id="mobile-menu" class="hidden md:hidden border-b border-brand-border bg-white px-4 pt-3 pb-5 space-y-1 shadow-lg">
       <a href="/#hub" class="block py-2 text-base font-medium text-brand-slate hover:text-brand-accent">Hub</a>
+      <a href="/showreel/" class="block py-2 text-base font-semibold text-brand-accent hover:text-brand-navy">Portfolio Showreel (42s)</a>
 
       <details class="mobile-nav-group border-b border-brand-border py-1">
         <summary class="cursor-pointer list-none py-2 text-base font-medium text-brand-slate hover:text-brand-accent">Profile</summary>
@@ -170,6 +175,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://xineko4.
         <div>
           <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Portfolio Sections</h4>
           <ul class="space-y-2 text-sm text-slate-300">
+            <li><a href="/showreel/" class="hover:text-white transition-colors font-medium text-sky-300">Portfolio Showreel (42s)</a></li>
             <li><a href="/#about" class="hover:text-white transition-colors">Professional Background</a></li>
             <li><a href="/#expertise" class="hover:text-white transition-colors">Core Capabilities</a></li>
             <li><a href="/#case-studies" class="hover:text-white transition-colors">Case Studies &amp; Demos</a></li>
