@@ -1,0 +1,293 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { atsResumeData, buildPlainTextResume } from '../../data/resumeData';
+
+const plainTextResume = buildPlainTextResume();
+---
+
+<BaseLayout
+  title="ATS Resume | Galih Galuh Giri Gilberto (Gilbert)"
+  description="Single-column ATS-parseable resume of Galih Galuh Giri Gilberto (Gilbert) — AI Evaluation & QA, Process Documentation, and Smart Factory Project Coordination."
+>
+  <style is:global>
+    @media print {
+      @page {
+        size: A4;
+        margin: 10mm 13mm;
+      }
+
+      html,
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 9.4pt !important;
+        line-height: 1.35 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      header,
+      footer,
+      .no-print {
+        display: none !important;
+      }
+
+      main#main-content {
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      #ats-resume-wrapper {
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+
+      #ats-resume-sheet {
+        max-width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      #ats-resume-sheet a {
+        color: inherit !important;
+        text-decoration: none !important;
+      }
+    }
+  </style>
+
+  <section id="ats-resume-wrapper" class="py-10 md:py-14 bg-[#F8FAFC] min-h-screen">
+    <div class="max-w-[880px] mx-auto px-4 sm:px-6">
+      <!-- Screen-Only Action Toolbar -->
+      <div class="no-print mb-6 rounded-2xl bg-white border border-brand-border p-4 sm:px-6 sm:py-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-brand-accent mb-1">
+            <span class="w-2 h-2 rounded-full bg-brand-teal"></span>
+            <span>ATS-Optimized Resume &bull; Single-Column Format</span>
+          </div>
+          <p class="text-xs sm:text-sm text-brand-slate">
+            Linear semantic HTML without tables or graphics &mdash; engineered for clean parsing in Workday, Greenhouse, Lever, and direct 1-page PDF export.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            id="print-resume-btn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-semibold tracking-wide hover:bg-brand-deep transition-colors shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-accent"
+          >
+            <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+            </svg>
+            Print / Save PDF
+          </button>
+
+          <button
+            id="copy-ats-btn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-brand-border text-brand-navy text-xs font-semibold hover:border-brand-accent hover:text-brand-accent transition-colors shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-accent"
+          >
+            <svg class="w-4 h-4 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copy-ats-label">Copy Plain Text</span>
+          </button>
+
+          <a
+            href="/"
+            class="inline-flex items-center px-3.5 py-2.5 rounded-xl bg-slate-100 text-brand-slate text-xs font-semibold hover:bg-slate-200 hover:text-brand-navy transition-colors"
+          >
+            &larr; Portfolio
+          </a>
+        </div>
+      </div>
+
+      <!-- ATS RESUME DOCUMENT SHEET -->
+      <article
+        id="ats-resume-sheet"
+        aria-label="Resume of Galih Galuh Giri Gilberto"
+        class="bg-white text-[#111827] border border-slate-200 shadow-md rounded-2xl px-6 py-8 sm:px-12 sm:py-11"
+      >
+        <!-- HEADER -->
+        <div class="mb-5">
+          <h1 class="text-2xl sm:text-[28px] font-bold tracking-tight text-[#0F172A] leading-tight">
+            {atsResumeData.fullName}{' '}
+            <span class="font-normal text-lg sm:text-[21px] text-slate-700">
+              ({atsResumeData.preferredName})
+            </span>
+          </h1>
+
+          <p class="mt-1 text-sm sm:text-[15px] font-medium text-slate-800">
+            {atsResumeData.headline}
+          </p>
+
+          <p class="mt-1.5 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+            <span>{atsResumeData.contact.location}</span>
+            <span aria-hidden="true"> &middot; </span>
+            <span>{atsResumeData.contact.workMode}</span>
+            <span aria-hidden="true"> &middot; </span>
+            <a href={atsResumeData.contact.phoneHref} class="hover:underline">
+              {atsResumeData.contact.phone}
+            </a>
+            <span aria-hidden="true"> &middot; </span>
+            <a href={`mailto:${atsResumeData.contact.email}`} class="hover:underline">
+              {atsResumeData.contact.email}
+            </a>
+            <span aria-hidden="true"> &middot; </span>
+            <a
+              href={atsResumeData.contact.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:underline"
+            >
+              {atsResumeData.contact.linkedinLabel}
+            </a>
+            <span aria-hidden="true"> &middot; </span>
+            <a href={atsResumeData.contact.websiteUrl} class="hover:underline">
+              {atsResumeData.contact.websiteLabel}
+            </a>
+          </p>
+        </div>
+
+        <!-- SUMMARY -->
+        <section class="mb-5" aria-labelledby="ats-summary-heading">
+          <h2
+            id="ats-summary-heading"
+            class="text-xs font-bold uppercase tracking-[0.08em] text-[#0F172A] border-b border-slate-400 pb-1 mb-2.5"
+          >
+            SUMMARY
+          </h2>
+          <div class="space-y-2 text-xs sm:text-[13.5px] text-slate-800 leading-[1.55]">
+            {atsResumeData.summary.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+
+        <!-- CORE SKILLS -->
+        <section class="mb-5" aria-labelledby="ats-skills-heading">
+          <h2
+            id="ats-skills-heading"
+            class="text-xs font-bold uppercase tracking-[0.08em] text-[#0F172A] border-b border-slate-400 pb-1 mb-2.5"
+          >
+            CORE SKILLS
+          </h2>
+          <div class="space-y-2 text-xs sm:text-[13.5px] text-slate-800 leading-[1.5]">
+            {atsResumeData.coreSkills.map((group) => (
+              <p>
+                <strong class="font-bold text-[#0F172A]">{group.category}:</strong>{' '}
+                {group.items}
+              </p>
+            ))}
+          </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section class="mb-5" aria-labelledby="ats-experience-heading">
+          <h2
+            id="ats-experience-heading"
+            class="text-xs font-bold uppercase tracking-[0.08em] text-[#0F172A] border-b border-slate-400 pb-1 mb-2.5"
+          >
+            EXPERIENCE
+          </h2>
+          <div class="space-y-4">
+            {atsResumeData.experience.map((role) => (
+              <div>
+                <h3 class="text-sm sm:text-[14.5px] font-bold text-[#0F172A] leading-snug">
+                  {role.title}
+                </h3>
+                <p class="text-xs sm:text-[13px] text-slate-600 mb-1.5">
+                  {role.company} &middot; {role.location} &middot; {role.period}
+                </p>
+                <ul class="list-disc pl-5 space-y-1 text-xs sm:text-[13.5px] text-slate-800 leading-[1.5]">
+                  {role.bullets.map((bullet) => (
+                    <li>{bullet}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="mb-5" aria-labelledby="ats-education-heading">
+          <h2
+            id="ats-education-heading"
+            class="text-xs font-bold uppercase tracking-[0.08em] text-[#0F172A] border-b border-slate-400 pb-1 mb-2.5"
+          >
+            EDUCATION
+          </h2>
+          <div class="space-y-1.5 text-xs sm:text-[13.5px] text-slate-800 leading-[1.5]">
+            {atsResumeData.education.map((edu) => (
+              <p>
+                <strong class="font-bold text-[#0F172A]">{edu.degree}</strong> &mdash;{' '}
+                {edu.institution} &middot; {edu.period}
+              </p>
+            ))}
+          </div>
+        </section>
+
+        <!-- LANGUAGES & AVAILABILITY -->
+        <section aria-labelledby="ats-languages-heading">
+          <h2
+            id="ats-languages-heading"
+            class="text-xs font-bold uppercase tracking-[0.08em] text-[#0F172A] border-b border-slate-400 pb-1 mb-2.5"
+          >
+            LANGUAGES &amp; AVAILABILITY
+          </h2>
+          <div class="space-y-1.5 text-xs sm:text-[13.5px] text-slate-800 leading-[1.5]">
+            <p>
+              <strong class="font-bold text-[#0F172A]">Indonesian:</strong>{' '}
+              {atsResumeData.languagesLine.indonesian} &middot;{' '}
+              <strong class="font-bold text-[#0F172A]">English:</strong>{' '}
+              {atsResumeData.languagesLine.english} &middot;{' '}
+              <strong class="font-bold text-[#0F172A]">Localization:</strong>{' '}
+              {atsResumeData.languagesLine.localization}
+            </p>
+            <p>
+              <strong class="font-bold text-[#0F172A]">Availability:</strong>{' '}
+              {atsResumeData.availability}
+            </p>
+          </div>
+        </section>
+      </article>
+
+      <!-- Hidden plain-text buffer for 1-click ATS copy -->
+      <textarea id="ats-plaintext-source" class="sr-only" readonly aria-hidden="true">{plainTextResume}</textarea>
+    </div>
+  </section>
+
+  <script>
+    const printBtn = document.getElementById('print-resume-btn');
+    if (printBtn) {
+      printBtn.addEventListener('click', () => window.print());
+    }
+
+    const copyBtn = document.getElementById('copy-ats-btn');
+    const copyLabel = document.getElementById('copy-ats-label');
+    const sourceEl = document.getElementById('ats-plaintext-source') as HTMLTextAreaElement | null;
+
+    if (copyBtn && copyLabel && sourceEl) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(sourceEl.value);
+          copyLabel.textContent = 'Copied Plain Text!';
+          setTimeout(() => {
+            copyLabel.textContent = 'Copy Plain Text';
+          }, 2200);
+        } catch {
+          sourceEl.classList.remove('sr-only');
+          sourceEl.select();
+          document.execCommand('copy');
+          sourceEl.classList.add('sr-only');
+          copyLabel.textContent = 'Copied!';
+          setTimeout(() => {
+            copyLabel.textContent = 'Copy Plain Text';
+          }, 2200);
+        }
+      });
+    }
+  </script>
+</BaseLayout>

@@ -69,10 +69,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://xineko4.
           <span class="w-1.5 h-1.5 rounded-full bg-brand-teal"></span>
           Showreel
         </a>
+        <a href="/resume/" class="hover:text-brand-accent transition-colors font-semibold text-brand-navy">Resume</a>
 
         <details class="nav-dropdown relative">
           <summary class="cursor-pointer list-none hover:text-brand-accent transition-colors">Profile</summary>
           <div class="nav-dropdown-panel absolute left-0 top-full mt-3 w-56 rounded-xl border border-brand-border bg-white p-2 shadow-lg">
+            <a href="/resume/" class="block rounded-lg px-3 py-2 text-xs font-semibold text-brand-accent hover:bg-brand-cardmuted hover:text-brand-navy">ATS Resume (1-Page)</a>
             <a href="/#about" data-nav-section="about" class="block rounded-lg px-3 py-2 text-xs font-medium text-brand-slate hover:bg-brand-cardmuted hover:text-brand-navy">About</a>
             <a href="/#expertise" data-nav-section="expertise" class="block rounded-lg px-3 py-2 text-xs font-medium text-brand-slate hover:bg-brand-cardmuted hover:text-brand-navy">Expertise &amp; Skills</a>
             <a href="/#experience" data-nav-section="experience" class="block rounded-lg px-3 py-2 text-xs font-medium text-brand-slate hover:bg-brand-cardmuted hover:text-brand-navy">Experience &amp; Education</a>
@@ -122,6 +124,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://xineko4.
     <div id="mobile-menu" class="hidden md:hidden border-b border-brand-border bg-white px-4 pt-3 pb-5 space-y-1 shadow-lg">
       <a href="/#hub" class="block py-2 text-base font-medium text-brand-slate hover:text-brand-accent">Hub</a>
       <a href="/showreel/" class="block py-2 text-base font-semibold text-brand-accent hover:text-brand-navy">Portfolio Showreel (42s)</a>
+      <a href="/resume/" class="block py-2 text-base font-semibold text-brand-navy hover:text-brand-accent">ATS Resume</a>
 
       <details class="mobile-nav-group border-b border-brand-border py-1">
         <summary class="cursor-pointer list-none py-2 text-base font-medium text-brand-slate hover:text-brand-accent">Profile</summary>
@@ -175,6 +178,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://xineko4.
         <div>
           <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Portfolio Sections</h4>
           <ul class="space-y-2 text-sm text-slate-300">
+            <li><a href="/resume/" class="hover:text-white transition-colors font-medium text-white">ATS Resume</a></li>
             <li><a href="/showreel/" class="hover:text-white transition-colors font-medium text-sky-300">Portfolio Showreel (42s)</a></li>
             <li><a href="/#about" class="hover:text-white transition-colors">Professional Background</a></li>
             <li><a href="/#expertise" class="hover:text-white transition-colors">Core Capabilities</a></li>
