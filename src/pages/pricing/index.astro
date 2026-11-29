@@ -1,9 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const USD_TO_IDR = 18354;
-const formatIdr = (usd: number) =>
-  'Rp' + Math.round(usd * USD_TO_IDR).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const inquiryHref = (pkg: string) =>
   `mailto:galihgilberto48@gmail.com?subject=${encodeURIComponent(`Project inquiry — ${pkg}`)}`;
 
@@ -13,13 +10,13 @@ const pricingPackages = [
     label: 'Documentation',
     title: 'SOP & Work Instruction Pack',
     priceUsd: 300,
-    turnaround: '7 business days',
+    turnaround: 'from 7 business days',
     bestFor: 'Production and QA teams whose documentation is scattered across many files.',
     included: [
       '5 ready-to-use documents (max 10 pages each)',
       'One consistent format across all documents',
       '1 revision round',
-      'Delivery in 7 business days',
+      'Estimated delivery starting from 7 business days',
     ],
     notIncluded: [
       'Unlimited revisions',
@@ -33,7 +30,7 @@ const pricingPackages = [
     label: 'Reporting',
     title: 'Operations Reporting Setup',
     priceUsd: 250,
-    turnaround: '5 business days',
+    turnaround: 'from 5 business days',
     bestFor: 'Operations teams tracking work in spreadsheets that need one repeatable report.',
     included: [
       '1 Excel / Power Query workbook',
@@ -41,7 +38,7 @@ const pricingPackages = [
       'Compact summary dashboard',
       'How-to-use documentation',
       '45-minute handover session',
-      'Delivery in 5 business days',
+      'Estimated delivery starting from 5 business days',
     ],
     notIncluded: [
       'Unlimited revisions',
@@ -55,13 +52,13 @@ const pricingPackages = [
     label: 'AI Evaluation',
     title: 'AI Evaluation QA Pilot',
     priceUsd: 400,
-    turnaround: '7 business days',
+    turnaround: 'from 7 business days',
     bestFor: 'Teams piloting an AI evaluation workflow that need a bilingual baseline before scaling.',
     included: [
       '500 items scored against an agreed rubric',
       'Agreement report + list of problem cases',
       'Indonesian and English items',
-      'Delivery in 7 business days',
+      'Estimated delivery starting from 7 business days',
     ],
     notIncluded: [
       'Unlimited revisions',
@@ -104,16 +101,16 @@ const pricingPackages = [
     </div>
   </section>
 
-  <!-- FIXED-SCOPE PACKAGES -->
+  <!-- FLEXIBLE REFERENCE PACKAGES -->
   <section id="packages" aria-labelledby="packages-heading" class="py-14 md:py-20 border-b border-brand-border bg-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl mb-10">
-        <div class="text-xs font-mono font-bold uppercase tracking-wider text-brand-accenthover mb-2">Pricing</div>
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-brand-accenthover mb-2">Pricing &amp; Packages</div>
         <h2 id="packages-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight mb-3">
           Work with me
         </h2>
         <p class="text-sm sm:text-base text-brand-slate">
-          Fixed-scope packages for documentation, reporting and AI evaluation work. Remote, async, WIB (UTC+7).
+          Flexible reference packages for documentation, reporting and AI evaluation work. Remote, async, WIB (UTC+7).
         </p>
       </div>
 
@@ -132,12 +129,15 @@ const pricingPackages = [
               </h3>
 
               <div class="pb-4 mb-4 border-b border-brand-border">
+                <div class="text-[11px] font-mono font-semibold uppercase tracking-wider text-brand-muted mb-0.5">
+                  Starting from
+                </div>
                 <p class="text-4xl font-extrabold text-brand-navy tracking-tight">
                   ${pkg.priceUsd}
                   <span class="text-sm font-semibold text-brand-slate tracking-normal">USD</span>
                 </p>
                 <p class="text-xs font-mono text-brand-slate mt-1">
-                  &asymp; {formatIdr(pkg.priceUsd)} &bull; fixed price &bull; {pkg.turnaround}
+                  Est. delivery: {pkg.turnaround} &bull; flexible scope
                 </p>
               </div>
 
@@ -188,10 +188,10 @@ const pricingPackages = [
       <div class="mt-10 pt-8 border-t border-brand-border flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <p class="text-base sm:text-lg font-bold text-brand-navy">
-            Ongoing work from $18/hr (documentation) and $15/hr (AI evaluation).
+            Ongoing work starting from $18/hr (documentation) and $15/hr (AI evaluation).
           </p>
-          <p class="text-xs font-mono text-brand-slate mt-1">
-            &asymp; {formatIdr(18)}/hr and {formatIdr(15)}/hr &bull; IDR estimates at Rp18.354 per USD
+          <p class="text-xs text-brand-slate mt-1">
+            Scope, volume, and delivery timeline can be tailored flexibly to your project requirements.
           </p>
         </div>
         <a
