@@ -1,10 +1,15 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
 
 const SECTION_IDS = ['about', 'expertise', 'case-studies', 'experience', 'contact'] as const;
 
 export default function ScrollNavEnhancer() {
-  const shouldReduceMotion = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  const shouldReduceMotion = mounted ? Boolean(prefersReducedMotion) : false;
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 220,

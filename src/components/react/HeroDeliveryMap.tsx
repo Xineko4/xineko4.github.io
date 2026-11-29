@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 interface Stage {
@@ -47,7 +47,12 @@ const STAGES: Stage[] = [
 
 export default function HeroDeliveryMap() {
   const [activeIndex, setActiveIndex] = useState<number>(1); // Default: Coordinate
-  const shouldReduceMotion = useReducedMotion();
+  const [mounted, setMounted] = useState<boolean>(false);
+  const prefersReducedMotion = useReducedMotion();
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  const shouldReduceMotion = mounted ? Boolean(prefersReducedMotion) : false;
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const activeStage = STAGES[activeIndex];

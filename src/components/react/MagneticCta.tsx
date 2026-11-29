@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
 
 interface MagneticCtaProps {
@@ -12,7 +12,12 @@ const MAX_OFFSET_Y = 3;
 
 export default function MagneticCta({ href, label, className = '' }: MagneticCtaProps) {
   const ref = useRef<HTMLAnchorElement>(null);
-  const shouldReduceMotion = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  const shouldReduceMotion = mounted ? Boolean(prefersReducedMotion) : false;
 
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
