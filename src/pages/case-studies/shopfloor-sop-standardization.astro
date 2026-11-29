@@ -1,0 +1,148 @@
+---
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+---
+
+<CaseStudyLayout
+  title="Shopfloor SOP Authoring & Operator Work-Instruction Standardization"
+  badge="Experience-based case study + synthetic sample"
+  badgeType="anonymized"
+  category="Process Documentation & SOP"
+  summary="A structured methodology for converting dense engineering specifications and external vendor manuals into visual, step-by-step operator work instructions—backed by 30+ authored SOPs, ~10 annual revisions, and weekly cross-departmental alignment minutes."
+  confidentialityNote="This case study reflects real documentation workflows and volume metrics (30+ authored SOPs, ~10 maintained annually, 4+ monthly cross-department meeting records). All machine parameters, part codes, and procedural tables below are 100% synthetic examples created for portfolio illustration."
+  domains={["30+ SOPs Authored", "Work Instructions", "Vendor-to-Operator Translation", "Bilingual Meeting Minutes"]}
+>
+  <h2>1. Operational Problem & Documentation Gap</h2>
+  <p>
+    On a live electronics manufacturing shop floor, new digital workflows and automated equipment often arrive with 80-page vendor manuals written for maintenance engineers rather than line operators. When work instructions mirror that raw engineering phrasing, three operational failure modes appear immediately:
+  </p>
+  <ul>
+    <li><strong>Frequent Line Escalations:</strong> Operators pause production to call technicians for routine parameter checks or minor alarm resets because decision thresholds are buried in prose.</li>
+    <li><strong>Shift-to-Shift Drift:</strong> Different shifts interpret ambiguous instructions (&ldquo;verify proper alignment&rdquo; or &ldquo;apply moderate torque&rdquo;) differently, creating quality variance.</li>
+    <li><strong>Unrecorded Process Updates:</strong> Parameter adjustments agreed upon in weekly cross-department meetings fail to reach the physical workstation board.</li>
+  </ul>
+
+  <div class="my-6 grid grid-cols-2 sm:grid-cols-4 gap-3 not-prose">
+    <div class="p-4 rounded-xl bg-white border border-brand-border shadow-sm">
+      <div class="text-2xl font-extrabold text-brand-navy font-mono">30+</div>
+      <div class="text-xs text-brand-slate mt-1">SOPs &amp; work instructions authored from scratch</div>
+    </div>
+    <div class="p-4 rounded-xl bg-white border border-brand-border shadow-sm">
+      <div class="text-2xl font-extrabold text-brand-accent font-mono">~10 / yr</div>
+      <div class="text-xs text-brand-slate mt-1">Existing procedures revised &amp; maintained annually</div>
+    </div>
+    <div class="p-4 rounded-xl bg-white border border-brand-border shadow-sm">
+      <div class="text-2xl font-extrabold text-brand-teal font-mono">4+ / mo</div>
+      <div class="text-xs text-brand-slate mt-1">Weekly cross-department project minutes circulated</div>
+    </div>
+    <div class="p-4 rounded-xl bg-white border border-brand-border shadow-sm">
+      <div class="text-2xl font-extrabold text-brand-navy font-mono">Zero</div>
+      <div class="text-xs text-brand-slate mt-1">Target operator escalations for standard routine checks</div>
+    </div>
+  </div>
+
+  <h2>2. Four-Stage SOP Standardization Workflow</h2>
+  <p>
+    To ensure instructions are actually followed on the line, every document goes through a repeatable four-stage pipeline connecting engineering, quality, production, and external vendors:
+  </p>
+
+  <div class="my-6 space-y-4 not-prose">
+    <div class="p-5 rounded-xl bg-white border border-brand-border shadow-sm">
+      <div class="text-xs font-mono font-bold uppercase text-brand-accent mb-1">Stage 01 &bull; Shopfloor Capture &amp; Bilingual Meeting Alignment</div>
+      <h3 class="text-base font-bold text-brand-navy mb-1">Gather raw inputs and visual evidence</h3>
+      <p class="text-xs text-brand-slate leading-relaxed">
+        Record weekly cross-departmental project minutes (Indonesian–English) capturing exact constraints from Production, Engineering, Quality, and IT. Photograph and video-record the physical workstation, HMI screens, and gage points during live trials.
+      </p>
+    </div>
+
+    <div class="p-5 rounded-xl bg-white border border-brand-border shadow-sm">
+      <div class="text-xs font-mono font-bold uppercase text-brand-accent mb-1">Stage 02 &bull; Atomic Step Decomposition</div>
+      <h3 class="text-base font-bold text-brand-navy mb-1">Convert prose into Action &rarr; Spec &rarr; Visual Cue &rarr; Fallback</h3>
+      <p class="text-xs text-brand-slate leading-relaxed">
+        Strip out passive theory. Every numbered step states exactly one physical or digital action, the quantitative pass/fail window, what the operator sees on the fixture or screen, and the exact containment action if out of spec.
+      </p>
+    </div>
+
+    <div class="p-5 rounded-xl bg-white border border-brand-border shadow-sm">
+      <div class="text-xs font-mono font-bold uppercase text-brand-accent mb-1">Stage 03 &bull; Operator Dry-Run Verification</div>
+      <h3 class="text-base font-bold text-brand-navy mb-1">Test with line personnel before release</h3>
+      <p class="text-xs text-brand-slate leading-relaxed">
+        Observe an operator executing the draft SOP cold—without verbal coaching. Any step where the operator hesitates, asks for clarification, or looks for a supervisor is rewritten immediately.
+      </p>
+    </div>
+
+    <div class="p-5 rounded-xl bg-white border border-brand-border shadow-sm">
+      <div class="text-xs font-mono font-bold uppercase text-brand-accent mb-1">Stage 04 &bull; Version Control, Visitor Walkthroughs &amp; Annual Audit</div>
+      <h3 class="text-base font-bold text-brand-navy mb-1">Maintain living documentation (~10 updates/year)</h3>
+      <p class="text-xs text-brand-slate leading-relaxed">
+        Update SOP revisions when tooling, vendor firmware, or quality thresholds change, and use the visual process records to brief monthly audit/project visitors (~2 walkthroughs/month).
+      </p>
+    </div>
+  </div>
+
+  <h2>3. Illustrative Transformation: Vendor Note vs. Operator SOP</h2>
+  <p>
+    Below is a synthetic comparison demonstrating how a dense engineering/vendor commissioning note is transformed into an operator-ready work instruction table:
+  </p>
+
+  <div class="my-6 p-4 rounded-xl bg-amber-50/70 border border-amber-200 not-prose">
+    <div class="text-xs font-mono font-bold uppercase text-amber-900 mb-1.5">Before: Raw Vendor / Engineering Commissioning Note (Ambiguous)</div>
+    <p class="text-xs text-amber-950 font-mono leading-relaxed">
+      &ldquo;Prior to initiating shift production on the automated conformal coating cell, ensure nozzle pressure and viscosity parameters correspond to the approved recipe profile. Perform a fiducial alignment verification on the carrier pallet and inspect the UV cure indicator strip. If pressure deviation or nozzle drippage is observed, purge the line or notify maintenance.&rdquo;
+    </p>
+  </div>
+
+  <div class="my-6 overflow-x-auto not-prose">
+    <div class="text-xs font-mono font-bold uppercase text-brand-teal mb-2">After: Standardized Operator Work Instruction (Synthetic Sample WI-CC-014)</div>
+    <table class="w-full text-left text-xs border-collapse border border-brand-border bg-white">
+      <thead>
+        <tr class="bg-brand-navy text-white">
+          <th class="p-3 border border-slate-700 font-mono w-14">Step</th>
+          <th class="p-3 border border-slate-700">Operator Action</th>
+          <th class="p-3 border border-slate-700">Target Spec / Pass Criteria</th>
+          <th class="p-3 border border-slate-700">Visual / HMI Check Point</th>
+          <th class="p-3 border border-slate-700">If Out-of-Spec (No Escalation Needed)</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-brand-border text-brand-slate">
+        <tr>
+          <td class="p-3 border border-brand-border font-mono font-bold text-brand-navy">01</td>
+          <td class="p-3 border border-brand-border font-medium text-brand-navy">Scan barcode on Traveller Card at HMI Screen A.</td>
+          <td class="p-3 border border-brand-border font-mono">Recipe ID matches lot prefix <span class="text-brand-accent font-semibold">CC-204B</span></td>
+          <td class="p-3 border border-brand-border">Top-right HMI banner turns <strong class="text-teal-700">GREEN (LOCKED)</strong>.</td>
+          <td class="p-3 border border-brand-border">Tap <code>[CLEAR]</code>, rescan once. If red persists, hold lot in Yellow Box &amp; notify Line Leader.</td>
+        </tr>
+        <tr class="bg-[#F8FAFC]">
+          <td class="p-3 border border-brand-border font-mono font-bold text-brand-navy">02</td>
+          <td class="p-3 border border-brand-border font-medium text-brand-navy">Check digital regulator Gauge G-01 &amp; G-02 on front panel.</td>
+          <td class="p-3 border border-brand-border font-mono">Tank: <strong>0.25 &plusmn; 0.02 MPa</strong><br/>Atomizer: <strong>0.12 &plusmn; 0.01 MPa</strong></td>
+          <td class="p-3 border border-brand-border">Both LED readouts steady within green bracket marks.</td>
+          <td class="p-3 border border-brand-border">Pull regulator knob out 1 click, turn clockwise to target, push to lock. Do not exceed 0.28 MPa.</td>
+        </tr>
+        <tr>
+          <td class="p-3 border border-brand-border font-mono font-bold text-brand-navy">03</td>
+          <td class="p-3 border border-brand-border font-medium text-brand-navy">Place stainless Purge Cup under Nozzle #1 and press <code>[PURGE 3S]</code>.</td>
+          <td class="p-3 border border-brand-border font-mono">Continuous vertical stream; stops within <strong>&le; 1.0 sec</strong></td>
+          <td class="p-3 border border-brand-border">No sideways spray or hanging droplet at nozzle tip.</td>
+          <td class="p-3 border border-brand-border">Wipe tip gently with lint-free swab soaked in Solvent IPA-02, then run <code>[PURGE 3S]</code> one more time.</td>
+        </tr>
+        <tr class="bg-[#F8FAFC]">
+          <td class="p-3 border border-brand-border font-mono font-bold text-brand-navy">04</td>
+          <td class="p-3 border border-brand-border font-medium text-brand-navy">Seat Dummy Test Coupon on Pallet Pin A1 &amp; B2, close hood, press <code>[START]</code>.</td>
+          <td class="p-3 border border-brand-border font-mono">Fiducial offset <strong>&le; 0.15 mm</strong>; UV wet-film coverage 100%</td>
+          <td class="p-3 border border-brand-border">Under UV inspection lamp, blue fluorescence covers all 4 IC edges, zero contact on gold fingers.</td>
+          <td class="p-3 border border-brand-border">If gold fingers show blue trace, press <code>[HOLD]</code>, log Defect Code <code>CC-MASK-02</code>, and call Engineering.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>4. Bilingual Cross-Department Meeting Minutes Structure</h2>
+  <p>
+    Because Smart Factory rollouts involve Japanese/global engineering references, Indonesian floor supervisors, and English vendor documentation, weekly meeting minutes (4+ per month) follow a standardized bilingual action-tracking format so decisions convert directly into SOP updates:
+  </p>
+  <ul>
+    <li><strong>Decision &amp; Context (ID / EN):</strong> Concise bilingual summary of the operational bottleneck and agreed technical countermeasure.</li>
+    <li><strong>Affected Document ID:</strong> Exact SOP, Work Instruction, or VR/MR module requiring revision.</li>
+    <li><strong>Owner &amp; Target Cut-Off Date:</strong> Named PIC across Production, Engineering, Quality, IT, or External Vendor with binary verification criteria.</li>
+  </ul>
+</CaseStudyLayout>

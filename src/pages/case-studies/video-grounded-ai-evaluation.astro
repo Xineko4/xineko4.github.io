@@ -1,0 +1,152 @@
+---
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+---
+
+<CaseStudyLayout
+  title="Video-Grounded Prompt Authoring & Multimodal Response QA"
+  badge="Independent task experience + illustrative sample"
+  badgeType="eval"
+  category="Multimodal AI Evaluation"
+  summary="A structured workflow for describing source video clips across temporal segments, writing prompts strictly grounded in observable visual events, and auditing multimodal AI responses for visual or causal hallucinations."
+  confidentialityNote="This case study demonstrates the analytical structure used on project-based video-grounded AI tasks. The 15-second video clip log, grounded prompt, and candidate model outputs below are 100% original synthetic scenarios created for portfolio demonstration."
+  domains={["Video-Grounded Prompts", "Multimodal QA", "Visual Fact-Checking", "Pass/Fail Reasoning"]}
+>
+  <h2>1. Why Video-Grounded AI Tasks Require Strict Visual Discipline</h2>
+  <p>
+    Unlike text-only prompts, video-based AI evaluation tasks require the contributor to first watch a source clip, write an accurate temporal description of what physically occurs on screen, and author a prompt that tests whether the multimodal model can reason over the clip without guessing unseen context.
+  </p>
+  <p>
+    The most common failure mode in multimodal model responses is <strong>plausible visual hallucination</strong>: the model identifies the general setting (for example, an electronics workstation) and fabricates standard steps, tool names, or digital readings that never actually appeared in the video frame.
+  </p>
+
+  <h2>2. Three-Step Video-Grounded Evaluation Pipeline</h2>
+  <div class="my-6 grid grid-cols-1 md:grid-cols-3 gap-4 not-prose">
+    <div class="p-5 rounded-xl bg-white border border-brand-border shadow-sm">
+      <div class="text-xs font-mono font-bold uppercase text-brand-accent mb-1">Step 01 &bull; Temporal Clip Logging</div>
+      <h3 class="text-sm font-bold text-brand-navy mb-1">Log only observable evidence</h3>
+      <p class="text-xs text-brand-slate leading-relaxed">
+        Break the source clip into timestamped segments. Record camera angle, visible objects, hand actions, indicator colors, and on-screen text—excluding assumptions about off-camera events.
+      </p>
+    </div>
+    <div class="p-5 rounded-xl bg-white border border-brand-border shadow-sm">
+      <div class="text-xs font-mono font-bold uppercase text-brand-accent mb-1">Step 02 &bull; Grounded Prompt Design</div>
+      <h3 class="text-sm font-bold text-brand-navy mb-1">Anchor questions to visual proof</h3>
+      <p class="text-xs text-brand-slate leading-relaxed">
+        Write prompts that require tracking state changes across timestamps (e.g., sequence of actions, anomaly detection, or cause-and-effect visible inside the frame) with explicit formatting constraints.
+      </p>
+    </div>
+    <div class="p-5 rounded-xl bg-white border border-brand-border shadow-sm">
+      <div class="text-xs font-mono font-bold uppercase text-brand-teal mb-1">Step 03 &bull; Hallucination &amp; Rubric Audit</div>
+      <h3 class="text-sm font-bold text-brand-navy mb-1">Verify every claim against frames</h3>
+      <p class="text-xs text-brand-slate leading-relaxed">
+        Score competing responses on Visual Grounding, Temporal Accuracy, and Instruction Adherence—flagging any fabricated detail rather than smoothing it over.
+      </p>
+    </div>
+  </div>
+
+  <h2>3. Synthetic Demonstration: 15-Second Inspection Clip</h2>
+  <p>
+    The following synthetic scenario illustrates a complete video-grounded task: the source clip breakdown, the grounded prompt written from it, and the side-by-side rubric evaluation of two competing multimodal model responses.
+  </p>
+
+  <div class="my-6 p-5 rounded-xl bg-white border border-brand-border shadow-sm not-prose">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-brand-border">
+      <span class="text-xs font-mono font-bold uppercase text-brand-navy">Synthetic Source Clip Log &bull; CLIP-MFG-019 (Duration: 00:15, Mute)</span>
+      <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-slate-100 text-brand-slate">Fixed overhead camera above PCB inspection station</span>
+    </div>
+
+    <div class="space-y-3 text-xs text-brand-slate">
+      <div class="flex flex-col sm:flex-row gap-2 sm:gap-4 p-3 rounded-lg bg-[#F8FAFC] border border-brand-border">
+        <span class="font-mono font-bold text-brand-accent shrink-0">00:00 – 00:05</span>
+        <p>
+          An operator wearing blue ESD gloves places a green PCB sub-assembly into an aluminum test fixture and pulls the black toggle clamp lever forward until it latches. The digital multimeter on the left displays <code>0.00 V</code>.
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2 sm:gap-4 p-3 rounded-lg bg-[#F8FAFC] border border-brand-border">
+        <span class="font-mono font-bold text-brand-accent shrink-0">00:05 – 00:10</span>
+        <p>
+          The operator presses the green pushbutton labeled <code>TEST START</code> with their right index finger. The status tower lamp flashes amber for two seconds, the multimeter readout jumps to <code>4.12 V</code>, and the tower lamp turns solid red.
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2 sm:gap-4 p-3 rounded-lg bg-[#F8FAFC] border border-brand-border">
+        <span class="font-mono font-bold text-brand-accent shrink-0">00:10 – 00:15</span>
+        <p>
+          Without unlatching the toggle clamp, the operator picks up a yellow paint marker from the right tray, marks a small dot on the white barcode label of the PCB, and THEN releases the black toggle clamp to remove the board into a red bin labeled <code>NG / HOLD</code>.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-4 p-4 rounded-xl bg-blue-50/60 border border-blue-200">
+      <div class="text-xs font-mono font-bold uppercase text-brand-accent mb-1">Authored Video-Grounded Prompt</div>
+      <p class="text-xs text-brand-navy leading-relaxed font-medium">
+        &ldquo;Based strictly on the video clip, list the exact chronological sequence of actions the operator performs after the status lamp turns solid red. Include the exact voltage shown on the multimeter during the red lamp state, and state whether the operator unlatches the fixture before or after marking the board. Present your answer in 3 numbered bullet points.&rdquo;
+      </p>
+    </div>
+  </div>
+
+  <h2>4. Side-by-Side Multimodal Response Evaluation</h2>
+
+  <div class="my-6 overflow-x-auto not-prose">
+    <table class="w-full text-left text-xs border-collapse border border-brand-border bg-white">
+      <thead>
+        <tr class="bg-brand-navy text-white">
+          <th class="p-3 border border-slate-700 w-36">Dimension</th>
+          <th class="p-3 border border-slate-700 w-2/5">Candidate Response A</th>
+          <th class="p-3 border border-slate-700 w-2/5">Candidate Response B</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-brand-border text-brand-slate">
+        <tr>
+          <td class="p-3 border border-brand-border font-bold text-brand-navy">Model Output</td>
+          <td class="p-3 border border-brand-border bg-red-50/30">
+            1. While the red alarm sounds and the multimeter reads 5.00 V, the operator releases the toggle clamp to inspect the faulty capacitor.<br/>
+            2. The operator marks the defective capacitor with a yellow pen.<br/>
+            3. Finally, the operator places the PCB into the red NG reject bin.
+          </td>
+          <td class="p-3 border border-brand-border bg-teal-50/30">
+            1. When the status tower lamp turns solid red, the digital multimeter displays a reading of <strong>4.12 V</strong>.<br/>
+            2. With the black toggle clamp still latched, the operator takes a yellow marker from the right tray and places a dot on the PCB’s white barcode label.<br/>
+            3. After marking the label, the operator unlatches the toggle clamp and moves the PCB into the red <strong>NG / HOLD</strong> bin.
+          </td>
+        </tr>
+        <tr class="bg-[#F8FAFC]">
+          <td class="p-3 border border-brand-border font-bold text-brand-navy">Visual Fact-Checking</td>
+          <td class="p-3 border border-brand-border font-mono text-red-700">
+            <strong>FAIL (3 Visual Hallucinations)</strong><br/>
+            &bull; Hallucinated <code>5.00 V</code> instead of visible <code>4.12 V</code>.<br/>
+            &bull; Fabricated audio (&ldquo;alarm sounds&rdquo; on a mute clip).<br/>
+            &bull; Claimed a capacitor was marked instead of the white barcode label.
+          </td>
+          <td class="p-3 border border-brand-border font-mono text-teal-700">
+            <strong>PASS (100% Visually Grounded)</strong><br/>
+            &bull; Accurately cites <code>4.12 V</code> readout.<br/>
+            &bull; Correctly identifies the white barcode label and red <code>NG / HOLD</code> bin.
+          </td>
+        </tr>
+        <tr>
+          <td class="p-3 border border-brand-border font-bold text-brand-navy">Temporal Ordering</td>
+          <td class="p-3 border border-brand-border font-mono text-red-700">
+            <strong>FAIL (Inverted Sequence)</strong><br/>
+            Stated the clamp was released <em>before</em> marking the board.
+          </td>
+          <td class="p-3 border border-brand-border font-mono text-teal-700">
+            <strong>PASS (Exact Sequence)</strong><br/>
+            Explicitly states the board is marked <em>before</em> unlatching the toggle clamp.
+          </td>
+        </tr>
+        <tr class="bg-[#F8FAFC]">
+          <td class="p-3 border border-brand-border font-bold text-brand-navy">Instruction Following</td>
+          <td class="p-3 border border-brand-border font-mono">PASS (Used 3 numbered bullets)</td>
+          <td class="p-3 border border-brand-border font-mono text-teal-700"><strong>PASS (All constraints satisfied)</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="my-6 p-5 rounded-xl bg-slate-50 border border-slate-200 not-prose">
+    <div class="text-xs font-mono font-bold uppercase text-brand-navy mb-1.5">Documented Ranking &amp; Pass/Fail Justification</div>
+    <p class="text-xs text-brand-slate leading-relaxed">
+      <strong>Verdict: Candidate B is much better than Candidate A (Candidate B: PASS / Candidate A: FAIL).</strong> Although both responses follow the 3-bullet formatting constraint, Candidate A fails factual and temporal grounding: it hallucinates a <code>5.00 V</code> reading (the screen clearly shows <code>4.12 V</code> at 00:07), invents an audible alarm on a silent video clip, states the operator marked a capacitor rather than the white barcode label, and reverses the action order by claiming the clamp was unlatched prior to marking. Candidate B captures the exact <code>4.12 V</code> reading and preserves the true chronological order of marking before unlatching.
+    </p>
+  </div>
+</CaseStudyLayout>

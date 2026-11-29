@@ -83,12 +83,48 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://xineko4.
 
         <details class="nav-dropdown relative">
           <summary class="cursor-pointer list-none hover:text-brand-accent transition-colors">Work</summary>
-          <div class="nav-dropdown-panel absolute left-0 top-full mt-3 w-64 rounded-xl border border-brand-border bg-white p-2 shadow-lg">
-            <a href="/#case-studies" data-nav-section="case-studies" class="block rounded-lg px-3 py-2 text-xs font-medium text-brand-slate hover:bg-brand-cardmuted hover:text-brand-navy">Selected Work</a>
-            <a href="/case-studies/smart-factory-project-management/" class="block rounded-lg px-3 py-2 text-xs font-medium text-brand-slate hover:bg-brand-cardmuted hover:text-brand-navy">Smart Factory Delivery</a>
-            <a href="/case-studies/digital-training-solutions/" class="block rounded-lg px-3 py-2 text-xs font-medium text-brand-slate hover:bg-brand-cardmuted hover:text-brand-navy">Digital Training (VR/MR)</a>
-            <a href="/case-studies/ai-response-evaluation/" class="block rounded-lg px-3 py-2 text-xs font-medium text-brand-slate hover:bg-brand-cardmuted hover:text-brand-navy">AI Evaluation</a>
-            <a href="/case-studies/manufacturing-quality-analysis/" class="block rounded-lg px-3 py-2 text-xs font-medium text-brand-slate hover:bg-brand-cardmuted hover:text-brand-navy">Quality &amp; Documentation</a>
+          <div class="nav-dropdown-panel absolute right-0 top-full mt-3 w-[340px] sm:w-[540px] rounded-2xl border border-brand-border bg-white p-3.5 shadow-xl">
+            <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-brand-border px-1">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-brand-muted">Selected Work &bull; 8 Case Studies</span>
+              <a href="/#case-studies" data-nav-section="case-studies" class="text-xs font-mono font-semibold text-brand-accent hover:underline">View All &rarr;</a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <!-- Group 1: AI Eval & Localization -->
+              <div class="rounded-xl bg-[#F8FAFC] p-2.5 border border-brand-border/70">
+                <a href="/#work-ai-eval" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-brand-teal mb-1.5 px-1.5 hover:underline">
+                  01 &bull; AI &amp; Localization
+                </a>
+                <div class="space-y-0.5">
+                  <a href="/case-studies/ai-response-evaluation/" class="block rounded-lg px-2 py-1.5 text-xs font-medium text-brand-slate hover:bg-white hover:text-brand-navy">AI Response Evaluation</a>
+                  <a href="/case-studies/video-grounded-ai-evaluation/" class="block rounded-lg px-2 py-1.5 text-xs font-medium text-brand-slate hover:bg-white hover:text-brand-navy">Video-Grounded Multimodal QA</a>
+                  <a href="/case-studies/technical-localization-qa/" class="block rounded-lg px-2 py-1.5 text-xs font-medium text-brand-slate hover:bg-white hover:text-brand-navy">ID&ndash;EN Localization &amp; Transcripts</a>
+                </div>
+              </div>
+
+              <!-- Group 2: Process Docs & Quality -->
+              <div class="rounded-xl bg-[#F8FAFC] p-2.5 border border-brand-border/70">
+                <a href="/#work-docs-quality" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-brand-accent mb-1.5 px-1.5 hover:underline">
+                  02 &bull; Docs &amp; Quality
+                </a>
+                <div class="space-y-0.5">
+                  <a href="/case-studies/shopfloor-sop-standardization/" class="block rounded-lg px-2 py-1.5 text-xs font-medium text-brand-slate hover:bg-white hover:text-brand-navy">Shopfloor SOP System (30+)</a>
+                  <a href="/case-studies/workplace-task-creation/" class="block rounded-lg px-2 py-1.5 text-xs font-medium text-brand-slate hover:bg-white hover:text-brand-navy">Workplace Benchmark Tasks</a>
+                  <a href="/case-studies/manufacturing-quality-analysis/" class="block rounded-lg px-2 py-1.5 text-xs font-medium text-brand-slate hover:bg-white hover:text-brand-navy">Quality &amp; Pareto Analysis</a>
+                </div>
+              </div>
+
+              <!-- Group 3: Smart Factory & XR -->
+              <div class="rounded-xl bg-[#F8FAFC] p-2.5 border border-brand-border/70">
+                <a href="/#work-factory-xr" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-brand-navy mb-1.5 px-1.5 hover:underline">
+                  03 &bull; Factory &amp; XR
+                </a>
+                <div class="space-y-0.5">
+                  <a href="/case-studies/smart-factory-project-management/" class="block rounded-lg px-2 py-1.5 text-xs font-medium text-brand-slate hover:bg-white hover:text-brand-navy">Smart Factory Delivery (6+)</a>
+                  <a href="/case-studies/digital-training-solutions/" class="block rounded-lg px-2 py-1.5 text-xs font-medium text-brand-slate hover:bg-white hover:text-brand-navy">VR/MR Training (16 Modules)</a>
+                </div>
+              </div>
+            </div>
           </div>
         </details>
 
@@ -134,13 +170,29 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://xineko4.
       </details>
 
       <details class="mobile-nav-group border-b border-brand-border py-1">
-        <summary class="cursor-pointer list-none py-2 text-base font-medium text-brand-slate hover:text-brand-accent">Work</summary>
-        <div class="pl-4 pb-2 space-y-1">
-          <a href="/#case-studies" data-nav-section="case-studies" class="block py-1.5 text-sm text-brand-slate hover:text-brand-accent">Selected Work</a>
-          <a href="/case-studies/smart-factory-project-management/" class="block py-1.5 text-sm text-brand-slate hover:text-brand-accent">Smart Factory Delivery</a>
-          <a href="/case-studies/digital-training-solutions/" class="block py-1.5 text-sm text-brand-slate hover:text-brand-accent">Digital Training (VR/MR)</a>
-          <a href="/case-studies/ai-response-evaluation/" class="block py-1.5 text-sm text-brand-slate hover:text-brand-accent">AI Evaluation</a>
-          <a href="/case-studies/manufacturing-quality-analysis/" class="block py-1.5 text-sm text-brand-slate hover:text-brand-accent">Quality &amp; Documentation</a>
+        <summary class="cursor-pointer list-none py-2 text-base font-medium text-brand-slate hover:text-brand-accent">Work (8 Case Studies)</summary>
+        <div class="pl-4 pb-3 space-y-3">
+          <a href="/#case-studies" data-nav-section="case-studies" class="block py-1 text-sm font-semibold text-brand-accent">View All Selected Work &rarr;</a>
+
+          <div>
+            <div class="text-[11px] font-mono font-bold uppercase text-brand-teal mb-1">01 &bull; AI Eval &amp; Localization</div>
+            <a href="/case-studies/ai-response-evaluation/" class="block py-1 text-sm text-brand-slate hover:text-brand-accent">AI Response Evaluation</a>
+            <a href="/case-studies/video-grounded-ai-evaluation/" class="block py-1 text-sm text-brand-slate hover:text-brand-accent">Video-Grounded Multimodal QA</a>
+            <a href="/case-studies/technical-localization-qa/" class="block py-1 text-sm text-brand-slate hover:text-brand-accent">ID&ndash;EN Localization &amp; Transcripts</a>
+          </div>
+
+          <div>
+            <div class="text-[11px] font-mono font-bold uppercase text-brand-accent mb-1">02 &bull; Process Docs &amp; Quality</div>
+            <a href="/case-studies/shopfloor-sop-standardization/" class="block py-1 text-sm text-brand-slate hover:text-brand-accent">Shopfloor SOP System (30+)</a>
+            <a href="/case-studies/workplace-task-creation/" class="block py-1 text-sm text-brand-slate hover:text-brand-accent">Workplace Benchmark Tasks</a>
+            <a href="/case-studies/manufacturing-quality-analysis/" class="block py-1 text-sm text-brand-slate hover:text-brand-accent">Quality &amp; Pareto Analysis</a>
+          </div>
+
+          <div>
+            <div class="text-[11px] font-mono font-bold uppercase text-brand-navy mb-1">03 &bull; Smart Factory &amp; XR</div>
+            <a href="/case-studies/smart-factory-project-management/" class="block py-1 text-sm text-brand-slate hover:text-brand-accent">Smart Factory Delivery (6+)</a>
+            <a href="/case-studies/digital-training-solutions/" class="block py-1 text-sm text-brand-slate hover:text-brand-accent">VR/MR Training (16 Modules)</a>
+          </div>
         </div>
       </details>
 

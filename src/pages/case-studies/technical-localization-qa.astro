@@ -1,0 +1,154 @@
+---
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+---
+
+<CaseStudyLayout
+  title="Indonesian–English Technical Localization QA & Verbatim Transcription"
+  badge="Independent task experience + illustrative sample"
+  badgeType="eval"
+  category="Localization & Transcription QA"
+  summary="A bilingual quality assurance and verbatim transcription framework combining native Indonesian fluency, professional English proficiency (TOEIC 915), and six years of live Industry 4.0 manufacturing vocabulary."
+  confidentialityNote="This case study illustrates the methodology, error taxonomy, and domain expertise applied during independent AI localization and transcription tasks. All source prompts, model translations, and audio transcript excerpts below are 100% original synthetic samples."
+  domains={["Localization QA (ID–EN)", "TOEIC 915", "Verbatim Transcription", "Industry 4.0 Terminology"]}
+>
+  <h2>1. The Manufacturing &amp; Technical Localization Gap</h2>
+  <p>
+    General-purpose machine translation and non-specialist reviewers routinely struggle with Indonesian–English technical content. In industrial, engineering, and enterprise AI workflows, literal word-for-word translation introduces severe defects:
+  </p>
+  <ul>
+    <li><strong>Hallucinated or Over-Translated Shopfloor Terms:</strong> Established loanwords or standardized floor terminology (such as <em>poka-yoke</em>, <em>jig</em>, <em>takt time</em>, <em>reflow</em>, <em>interlock</em>, or <em>rework</em>) get translated into unnatural dictionary phrases that no Indonesian technician or engineer uses.</li>
+    <li><strong>Safety &amp; Constraint Inversion:</strong> Subtle modal distinctions (<em>must</em> vs. <em>should</em>, <em>at least</em> vs. <em>at most</em>, or negative interlock conditions) are softened during localization, altering safety or rubric compliance.</li>
+    <li><strong>Bilingual Code-Switching in Verbatim Audio:</strong> Real Indonesian workplace recordings frequently mix Indonesian grammar with English technical nouns and regional speech markers—requiring disciplined verbatim transcription rules.</li>
+  </ul>
+
+  <h2>2. Four-Dimension Localization QA Rubric</h2>
+  <div class="my-6 grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose">
+    <div class="p-5 rounded-xl bg-white border border-brand-border shadow-sm">
+      <div class="text-xs font-mono font-bold uppercase text-brand-accent mb-1">01 &bull; Domain Terminology Accuracy</div>
+      <p class="text-xs text-brand-slate leading-relaxed">
+        Verifies that engineering, manufacturing, IT, and quality terms match authentic Indonesian industrial usage rather than literal dictionary substitutions.
+      </p>
+    </div>
+    <div class="p-5 rounded-xl bg-white border border-brand-border shadow-sm">
+      <div class="text-xs font-mono font-bold uppercase text-brand-accent mb-1">02 &bull; Constraint &amp; Numerical Fidelity</div>
+      <p class="text-xs text-brand-slate leading-relaxed">
+        Audits units, decimal separators (comma vs. period conventions in ID vs. EN), tolerances, and mandatory vs. optional directives.
+      </p>
+    </div>
+    <div class="p-5 rounded-xl bg-white border border-brand-border shadow-sm">
+      <div class="text-xs font-mono font-bold uppercase text-brand-teal mb-1">03 &bull; Natural Register &amp; Readability</div>
+      <p class="text-xs text-brand-slate leading-relaxed">
+        Ensures the target text reads naturally for its intended audience—whether an executive PMO report, an operator SOP, or a conversational AI assistant.
+      </p>
+    </div>
+    <div class="p-5 rounded-xl bg-white border border-brand-border shadow-sm">
+      <div class="text-xs font-mono font-bold uppercase text-brand-teal mb-1">04 &bull; Guideline &amp; Formatting Adherence</div>
+      <p class="text-xs text-brand-slate leading-relaxed">
+        Preserves markdown syntax, code blocks, placeholder variables, and batch-level style guides without silent omissions.
+      </p>
+    </div>
+  </div>
+
+  <h2>3. Illustrative Localization QA &amp; Error-Flagging Matrix</h2>
+  <p>
+    The synthetic table below demonstrates how candidate model translations (EN &harr; ID) are audited, categorized by error severity, corrected, and justified:
+  </p>
+
+  <div class="my-6 overflow-x-auto not-prose">
+    <table class="w-full text-left text-xs border-collapse border border-brand-border bg-white">
+      <thead>
+        <tr class="bg-brand-navy text-white">
+          <th class="p-3 border border-slate-700 w-1/4">Source Text &amp; Direction</th>
+          <th class="p-3 border border-slate-700 w-1/4">Flawed Candidate Output</th>
+          <th class="p-3 border border-slate-700 w-40">Flagged Error &amp; Severity</th>
+          <th class="p-3 border border-slate-700">Verified Reference &amp; QA Reasoning</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-brand-border text-brand-slate">
+        <tr>
+          <td class="p-3 border border-brand-border">
+            <span class="inline-block font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-50 text-brand-accent mb-1">EN &rarr; ID</span>
+            <p class="font-medium text-brand-navy">
+              &ldquo;Do not bypass the light curtain interlock while clearing a feeder jam on the pick-and-place machine.&rdquo;
+            </p>
+          </td>
+          <td class="p-3 border border-brand-border bg-red-50/40">
+            &ldquo;Sebaiknya jangan melewati tirai cahaya kunci saat membersihkan selai pengumpan pada mesin ambil-dan-taruh.&rdquo;
+          </td>
+          <td class="p-3 border border-brand-border font-mono">
+            <span class="text-red-700 font-bold">CRITICAL / FAIL</span><br/>
+            1. Mistranslated Technical Noun (<em>feeder jam</em> &rarr; <em>selai</em>)<br/>
+            2. Softened Safety Prohibition
+          </td>
+          <td class="p-3 border border-brand-border">
+            <p class="font-semibold text-brand-navy mb-1">
+              &ldquo;Dilarang menonaktifkan interlock sensor light curtain saat mengatasi feeder macet pada mesin pick-and-place.&rdquo;
+            </p>
+            <p class="text-[11px] text-brand-muted">
+              <strong>Reasoning:</strong> Candidate mistranslated mechanical &ldquo;jam&rdquo; (macet) as food &ldquo;jam&rdquo; (selai) and weakened a mandatory safety prohibition (&ldquo;Do not&rdquo;) into a mild suggestion (&ldquo;Sebaiknya jangan&rdquo;).
+            </p>
+          </td>
+        </tr>
+
+        <tr class="bg-[#F8FAFC]">
+          <td class="p-3 border border-brand-border">
+            <span class="inline-block font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 mb-1">ID &rarr; EN</span>
+            <p class="font-medium text-brand-navy">
+              &ldquo;Operator wajib mencatat hasil ukur pertama (first-piece inspection) sebelum lanjut running lot sebanyak 1.500 unit.&rdquo;
+            </p>
+          </td>
+          <td class="p-3 border border-brand-border bg-amber-50/40">
+            &ldquo;Operators must record the first-piece inspection measurement before continuing the running lot of 1.5 units.&rdquo;
+          </td>
+          <td class="p-3 border border-brand-border font-mono">
+            <span class="text-amber-800 font-bold">MAJOR / FAIL</span><br/>
+            Locale Number Separator Error (<code>1.500</code> &rarr; <code>1.5</code>)
+          </td>
+          <td class="p-3 border border-brand-border">
+            <p class="font-semibold text-brand-navy mb-1">
+              &ldquo;Operators must record the first-piece inspection measurements before proceeding with the 1,500-unit production run.&rdquo;
+            </p>
+            <p class="text-[11px] text-brand-muted">
+              <strong>Reasoning:</strong> In Indonesian orthography, a period (<code>1.500</code>) is the thousands separator. The candidate misinterpreted it as an English decimal point (<code>1.5</code>), corrupting batch quantity by 1,000&times;.
+            </p>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="p-3 border border-brand-border">
+            <span class="inline-block font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-50 text-brand-accent mb-1">EN &rarr; ID</span>
+            <p class="font-medium text-brand-navy">
+              &ldquo;If the solder paste slump exceeds 0.20 mm, scrap the stencil print and clean the underside with an ultrasonic wipe.&rdquo;
+            </p>
+          </td>
+          <td class="p-3 border border-brand-border bg-amber-50/40">
+            &ldquo;Jika kemerosotan ekonomi pasta solder melebihi 0.20 mm, buang cetakan stensil dan bersihkan bagian bawahnya.&rdquo;
+          </td>
+          <td class="p-3 border border-brand-border font-mono">
+            <span class="text-red-700 font-bold">MAJOR / FAIL</span><br/>
+            1. Domain Sense Error (<em>slump</em>)<br/>
+            2. Omitted Instruction Detail
+          </td>
+          <td class="p-3 border border-brand-border">
+            <p class="font-semibold text-brand-navy mb-1">
+              &ldquo;Jika pelebaran (slump) pasta solder melebihi 0,20 mm, hapus hasil cetak stensil pada PCB dan bersihkan sisi bawah stensil menggunakan mode lap ultrasonik.&rdquo;
+            </p>
+            <p class="text-[11px] text-brand-muted">
+              <strong>Reasoning:</strong> Translated physical solder paste &ldquo;slump&rdquo; (pelebaran/ambrolnya profil pasta) as macroeconomic slump (&ldquo;kemerosotan ekonomi&rdquo;) and omitted &ldquo;with an ultrasonic wipe&rdquo;.
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>4. Verbatim Transcription Protocol (Indonesian–English)</h2>
+  <p>
+    For speech-to-text and audio dataset evaluation tasks, verbatim transcription requires capturing what was actually spoken without silently &ldquo;cleaning up&rdquo; speaker behavior unless clean-read guidelines specify otherwise:
+  </p>
+  <ul>
+    <li><strong>Exact Code-Switching Preservation:</strong> Keep English technical nouns embedded inside Indonesian utterances exactly as spoken (e.g., <em>&ldquo;Tolong cek alignment jig nomor tiga sebelum start cycle berikutnya&rdquo;</em>) rather than translating spoken English words into Indonesian.</li>
+    <li><strong>Disfluencies, Fillers &amp; False Starts:</strong> Tag spoken fillers (<em>eh</em>, <em>umm</em>, <em>anu</em>), stutters, and self-corrections consistently according to the project’s tag schema.</li>
+    <li><strong>Speaker &amp; Acoustic Event Tagging:</strong> Maintain precise speaker turn boundaries and non-speech tags (<code>[machinery_noise]</code>, <code>[overlap]</code>, <code>[inaudible]</code>) across multi-speaker shopfloor or meeting recordings.</li>
+  </ul>
+</CaseStudyLayout>

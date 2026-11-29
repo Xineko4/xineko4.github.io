@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { profileData, caseStudiesList } from '../data/content';
 import HeroDeliveryMap from '../components/react/HeroDeliveryMap';
 import Reveal from '../components/react/Reveal';
-import InteractiveCaseCard from '../components/react/InteractiveCaseCard';
+import SelectedWorkExplorer from '../components/react/SelectedWorkExplorer';
 import MagneticCta from '../components/react/MagneticCta';
 
 const badgeColors = {
@@ -375,63 +375,23 @@ const badgeColors = {
   <!-- SELECTED WORK / CASE STUDIES SECTION -->
   <section id="case-studies" class="py-16 md:py-24 border-b border-brand-border bg-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="work-ai-eval" class="sr-only" aria-hidden="true"></div>
+      <div id="work-docs-quality" class="sr-only" aria-hidden="true"></div>
+      <div id="work-factory-xr" class="sr-only" aria-hidden="true"></div>
       <Reveal client:visible={{ rootMargin: "150px" }}>
-        <div class="max-w-2xl mb-12">
-          <div class="text-xs font-mono font-bold uppercase tracking-wider text-brand-accent mb-2">Selected Work</div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight mb-4">
-            Case Studies & Demonstrations
-          </h2>
-          <p class="text-sm sm:text-base text-brand-slate">
-            Detailed case studies across Smart Factory delivery, digital training solutions, AI response grading, and manufacturing defect analysis.
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div class="max-w-2xl">
+            <div class="text-xs font-mono font-bold uppercase tracking-wider text-brand-accent mb-2">Selected Work &bull; 8 Documented Studies</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight">
+              Case Studies &amp; Technical Demonstrations
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-brand-slate max-w-md">
+            Filter by domain below or click any card to inspect the full methodology, rubrics, and sample tables.
           </p>
         </div>
 
-        <div class="space-y-6">
-          {caseStudiesList.map((cs) => (
-            <InteractiveCaseCard client:visible={{ rootMargin: "120px" }}>
-              <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs uppercase font-mono font-bold px-2.5 py-1 rounded bg-white border border-brand-border text-brand-navy">
-                    {cs.category}
-                  </span>
-                  <span class={`text-xs font-mono font-medium px-2.5 py-1 rounded-full border ${badgeColors[cs.badgeType]}`}>
-                    {cs.badge}
-                  </span>
-                </div>
-                <span class="text-xs font-mono text-brand-muted">
-                  Case Study {cs.id.toUpperCase()}
-                </span>
-              </div>
-
-              <h3 class="text-xl sm:text-2xl font-bold text-brand-navy group-hover:text-brand-accent transition-colors mb-3">
-                <a href={`/case-studies/${cs.slug}/`}>
-                  {cs.title}
-                </a>
-              </h3>
-
-              <p class="text-sm text-brand-slate leading-relaxed mb-6 max-w-3xl">
-                {cs.summary}
-              </p>
-
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-brand-border">
-                <div class="flex flex-wrap gap-2">
-                  {cs.domains.map((d: string) => (
-                    <span class="text-xs font-mono px-2 py-0.5 rounded bg-white text-brand-slate border border-brand-border">
-                      {d}
-                    </span>
-                  ))}
-                </div>
-
-                <a
-                  href={`/case-studies/${cs.slug}/`}
-                  class="inline-flex items-center gap-1.5 text-xs font-bold font-mono uppercase tracking-wider text-brand-accent hover:text-brand-accenthover group-hover:translate-x-1 transition-all"
-                >
-                  Read Full Study &rarr;
-                </a>
-              </div>
-            </InteractiveCaseCard>
-          ))}
-        </div>
+        <SelectedWorkExplorer client:load items={caseStudiesList} />
       </Reveal>
     </div>
   </section>
