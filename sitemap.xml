@@ -36,4 +36,16 @@
     <loc>https://xineko4.github.io/case-studies/manufacturing-quality-analysis/</loc>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://xineko4.github.io/case-studies/shopfloor-sop-standardization/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://xineko4.github.io/case-studies/technical-localization-qa/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://xineko4.github.io/case-studies/video-grounded-ai-evaluation/</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>
